@@ -1,6 +1,6 @@
-import { publicMediaUrl } from "@/lib/media-url";
+import stairsImage from "@/assets/metal-stairs.jpg";
 const gate = "/projects/davutoglu/surgulu-bahce-kapisi.webp";
-const stairs = publicMediaUrl("/assets/metal-stairs.jpg");
+const stairs = stairsImage.src;
 const storage = "/projects/davutoglu/metal-odunluk.webp";
 const workshop = "/projects/davutoglu/atolye-dis-cephe.webp";
 const customFabricationWorkshop =
