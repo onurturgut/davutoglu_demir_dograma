@@ -63,7 +63,8 @@
 - ✅ Hizmet sayfalarını ilgili gerçek projelere bağla.
 - ✅ Hizmete özel WhatsApp teklif mesajları ekle.
 - ✅ Telefon, WhatsApp ve harita tıklamaları için `dataLayer` dönüşüm olaylarını ekle.
-- ❌ Dönüşüm olaylarını GA4 veya Google Tag Manager mülküne bağla.
+- ✅ `GTM-WTBVQCQ6` Google Tag Manager kapsayıcısını siteye bağla.
+- ❌ GTM panelinde WhatsApp, telefon ve harita özel olay tetikleyicilerini oluşturup yayınla.
 - ✅ Temsilî görseller ile gerçek uygulamaları görünür etiketlerle ayır.
 
 ## Aşama 4 — Proje vaka çalışmaları
