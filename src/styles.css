@@ -1096,6 +1096,71 @@ summary:focus-visible {
   list-style: disc;
   padding-left: 20px;
 }
+.service-answer {
+  margin-top: 34px;
+  padding: 28px;
+  border-left: 3px solid var(--brand-detail);
+  background: var(--muted);
+}
+.service-answer h2 {
+  margin-top: 0;
+  margin-bottom: 12px;
+}
+.service-answer p {
+  margin: 0;
+  color: var(--foreground);
+  font-size: 15px;
+}
+.service-facts-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+.service-facts-grid > div {
+  padding: 20px;
+  border: 1px solid var(--border);
+  background: var(--background);
+}
+.service-facts-grid h3 {
+  margin: 0 0 10px;
+  font-size: 15px;
+}
+.service-facts-grid p {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.7;
+}
+.service-process-list {
+  display: grid;
+  gap: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--border);
+}
+.service-process-list li {
+  display: grid;
+  grid-template-columns: 42px 1fr;
+  gap: 14px;
+  align-items: start;
+  padding-block: 15px;
+  border-bottom: 1px solid var(--border);
+}
+.service-process-list span {
+  color: var(--brand-detail);
+  font-size: 11px;
+  font-weight: 700;
+}
+.service-process-list p {
+  margin: 0;
+}
+@media (max-width: 700px) {
+  .service-facts-grid {
+    grid-template-columns: 1fr;
+  }
+  .service-answer {
+    padding: 22px;
+  }
+}
 .detail-layout {
   display: grid;
   grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);

@@ -10,6 +10,7 @@ import {
   Ruler,
   Hammer,
   Phone,
+  Clock,
   Instagram,
   X,
   ChevronLeft,
@@ -21,6 +22,7 @@ import {
 import { Button } from "@/components/ui/button";
 import {
   images,
+  serviceGuides,
   type Service,
   type Project,
   type Article,
@@ -34,6 +36,8 @@ import { MediaImage } from "@/components/admin/media-image";
 import { RichContent } from "@/components/admin/rich-text";
 import type { Entry } from "@/lib/cms/model";
 import { publicMediaUrl } from "@/lib/media-url";
+import { businessConfig as verifiedBusiness } from "@/data/business";
+import { trackConversion } from "@/lib/analytics";
 import {
   SectionTitle,
   PageIntro,
@@ -528,20 +532,81 @@ export function AboutPage() {
       />
       <AboutSection />
       <section className="container section no-top prose">
-        <h2>Metal imalatın farklı alanlarında</h2>
+        <h2>Elazığ'da özel ölçü metal imalat</h2>
         <p>
           Demir ve bahçe kapıları, korkuluklar, metal merdivenler, çardak ve
           çatı metal işleri, endüstriyel ürünler ve özel metal imalat
-          taleplerinizi görüşüyoruz. Mekâna ve kullanıma uygun seçenekleri
-          birlikte değerlendirebiliriz.
+          taleplerini Davutoğlu Demir Doğrama atölyesinde değerlendiriyoruz.
+          Hazır bir modeli uygulamak yerine ölçü, kullanım amacı, bağlantı
+          noktaları ve uygulama ortamını birlikte ele alıyoruz.
         </p>
-        <h2>İlk adım, ihtiyacınızı anlamak</h2>
+        <h2>Gerçek üretim ve teknik hazırlık</h2>
         <p>
-          Bir fotoğraf, yaklaşık ölçü veya basit bir fikirle başlayabilirsiniz.
-          Kapsam, malzeme ve uygulama detayları görüşme sırasında netleşir.
-          Güncel çalışmalarımızı Instagram hesabımızdan inceleyebilirsiniz.
+          Sitedeki proje seçkisinde atölyemizde üretilmiş kapı, metal odunluk,
+          servis arabası ve rafların yanında çelik çatı ve özel metal kabin için
+          hazırlanan teknik çizimler bulunur. Görsellerin gerçek uygulama,
+          atölye üretimi veya teknik proje niteliği proje sayfalarında ayrıca
+          belirtilir.
+        </p>
+        <h2>İşletme bilgileri</h2>
+        <p>
+          Davutoğlu Demir Doğrama, 2026 yılında kurulmuştur. İşletme yetkilisi
+          M. Tacattin Keklik'tir. Atölyemiz Akçakiraz, Elazığ Merkez'de faaliyet
+          göstermektedir.
+        </p>
+        <p>
+          Hizmet bölgemiz Elazığ ve ilçeleri ile Diyarbakır, Bingöl, Malatya ve
+          çevre illeri kapsar. Uygulama yeri, işin kapsamı ve montaj koşulları
+          teklif öncesinde ayrıca değerlendirilir.
         </p>
         <ContactButtons />
+      </section>
+      <section className="section container process-section">
+        <SectionTitle
+          eyebrow="ÇALIŞMA YAKLAŞIMI"
+          title="İhtiyaçtan üretime açık bir süreç."
+          description="Her işin kapsamı uygulama yerine ve teknik ihtiyaca göre ayrıca değerlendirilir."
+        />
+        <div className="process-grid">
+          <div>
+            <div className="process-top">
+              <MessageCircle />
+              <span>01</span>
+            </div>
+            <h3>İhtiyacı paylaşın</h3>
+            <p>
+              Kullanım amacını, mevcut alanın fotoğrafını ve yaklaşık ölçüleri
+              WhatsApp üzerinden ileterek başlayabilirsiniz.
+            </p>
+          </div>
+          <div>
+            <div className="process-top">
+              <Ruler />
+              <span>02</span>
+            </div>
+            <h3>Teknik kapsamı netleştirelim</h3>
+            <p>
+              Ölçü, malzeme, yüzey işlemi, bağlantılar ve montaj koşulları
+              uygulamaya göre birlikte değerlendirilir.
+            </p>
+          </div>
+          <div>
+            <div className="process-top">
+              <Hammer />
+              <span>03</span>
+            </div>
+            <h3>Üretim ve uygulama</h3>
+            <p>
+              Netleşen kapsama göre atölye üretimi ve gerekiyorsa yerinde montaj
+              süreci planlanır.
+            </p>
+          </div>
+        </div>
+        <p className="content-note">
+          Taşıyıcı sistem, yangın kaçışı veya izin gerektiren uygulamalarda
+          ilgili proje, mevzuat ve yetkili uzman değerlendirmeleri ayrıca ele
+          alınmalıdır.
+        </p>
       </section>
       <ContactBand />
     </main>
@@ -560,7 +625,17 @@ export function ContactPage() {
       />
       <section className="container section no-top contact-layout">
         <div className="contact-list">
-          <a href={whatsappUrl()} target="_blank" rel="noopener noreferrer">
+          <a
+            href={whatsappUrl()}
+            target="_blank"
+            rel="noopener noreferrer"
+            onClick={() =>
+              trackConversion("whatsapp_click", {
+                placement: "contact_page",
+                service: "general",
+              })
+            }
+          >
             <MessageCircle />
             <div>
               <span>WHATSAPP</span>
@@ -569,7 +644,12 @@ export function ContactPage() {
             </div>
             <ArrowUpRight />
           </a>
-          <a href={businessConfig.phoneHref}>
+          <a
+            href={businessConfig.phoneHref}
+            onClick={() =>
+              trackConversion("phone_click", { placement: "contact_page" })
+            }
+          >
             <Phone />
             <div>
               <span>TELEFON</span>
@@ -591,14 +671,37 @@ export function ContactPage() {
             </div>
             <ArrowUpRight />
           </a>
+          <a
+            className="contact-location"
+            href={verifiedBusiness.maps}
+            target="_blank"
+            rel="noopener noreferrer"
+            onClick={() =>
+              trackConversion("map_click", { placement: "contact_page" })
+            }
+          >
+            <MapPin />
+            <div>
+              <span>ATÖLYE ADRESİ</span>
+              <h2>Akçakiraz · Elazığ Merkez</h2>
+              <p>{verifiedBusiness.address}</p>
+            </div>
+            <ArrowUpRight />
+          </a>
+          <div className="contact-location">
+            <Clock />
+            <div>
+              <span>ÇALIŞMA SAATLERİ</span>
+              <h2>Pazartesi–Cumartesi</h2>
+              <p>08:00–19:00 · Pazar kapalı</p>
+            </div>
+          </div>
           <div className="contact-location">
             <MapPin />
             <div>
-              <span>KONUM</span>
-              <h2>Elazığ Merkez</h2>
-              <p>
-                Atölye konumu ve ziyaret bilgisi için lütfen iletişime geçin.
-              </p>
+              <span>HİZMET BÖLGELERİ</span>
+              <h2>Elazığ ve çevre iller</h2>
+              <p>{verifiedBusiness.serviceAreaLabel}</p>
             </div>
           </div>
         </div>
@@ -612,11 +715,59 @@ export function ContactPage() {
           <span className="image-label">Atölyemiz</span>
         </div>
       </section>
+      <section className="section container process-section">
+        <SectionTitle
+          eyebrow="TEKLİF ÖNCESİ"
+          title="İlk görüşme için ne göndermelisiniz?"
+          description="Bu bilgiler ihtiyacın daha hızlı ve doğru anlaşılmasına yardımcı olur."
+        />
+        <div className="process-grid">
+          <div>
+            <div className="process-top">
+              <ZoomIn />
+              <span>01</span>
+            </div>
+            <h3>Alan fotoğrafı</h3>
+            <p>
+              Uygulama yerini, zemini ve mümkünse bağlantı noktalarını gösteren
+              birkaç güncel fotoğraf paylaşın.
+            </p>
+          </div>
+          <div>
+            <div className="process-top">
+              <Ruler />
+              <span>02</span>
+            </div>
+            <h3>Yaklaşık ölçüler</h3>
+            <p>
+              Genişlik, yükseklik ve kullanılabilir alanın yaklaşık ölçülerini
+              belirtin. Üretim ölçüsü ayrıca netleştirilir.
+            </p>
+          </div>
+          <div>
+            <div className="process-top">
+              <MessageCircle />
+              <span>03</span>
+            </div>
+            <h3>Kullanım ihtiyacı</h3>
+            <p>
+              Ürünün nerede ve nasıl kullanılacağını, varsa model tercihinizi ve
+              montaj beklentinizi kısaca anlatın.
+            </p>
+          </div>
+        </div>
+        <p className="content-note">
+          Atölyemiz Akçakiraz, Elazığ Merkez'dedir. Ziyaret öncesinde uygunluk
+          ve çalışma saatini telefon veya WhatsApp üzerinden teyit edin.
+        </p>
+      </section>
     </main>
   );
 }
 export function ServiceDetail({ item }: { item: Service }) {
   const { projects } = usePublicData();
+  const guide = serviceGuides[item.slug];
+  const serviceFaqs = [...item.faqs, ...(guide?.extraFaqs || [])];
   const serviceGallery = [
     item.image,
     ...(item.gallery?.map((galleryItem) => galleryItem.url) || []),
@@ -640,15 +791,68 @@ export function ServiceDetail({ item }: { item: Service }) {
             />
             <span className="image-label">Hizmet görseli</span>
           </div>
-          <h2>Mekânınıza uygun çözümler</h2>
+          {guide && (
+            <section className="service-answer" aria-labelledby="direct-answer">
+              <h2 id="direct-answer">Kısaca bu hizmet</h2>
+              <p>{guide.directAnswer}</p>
+            </section>
+          )}
+          <h2>Hizmetin kapsamı</h2>
           <p>{item.content}</p>
+          {guide && (
+            <ul>
+              {guide.scope.map((scope) => (
+                <li key={scope}>{scope}</li>
+              ))}
+            </ul>
+          )}
           <h2>Kullanım alanları</h2>
           <ul>
             {item.uses.map((use) => (
               <li key={use}>{use}</li>
             ))}
           </ul>
-          <FAQs items={item.faqs} />
+          {guide && (
+            <>
+              <h2>Malzeme ve üretim seçenekleri</h2>
+              <div className="service-facts-grid">
+                {guide.materials.map((material) => (
+                  <div key={material.title}>
+                    <h3>{material.title}</h3>
+                    <p>{material.text}</p>
+                  </div>
+                ))}
+              </div>
+              <h2>Uygulama süreci</h2>
+              <ol className="service-process-list">
+                {guide.process.map((step, index) => (
+                  <li key={step}>
+                    <span>{String(index + 1).padStart(2, "0")}</span>
+                    <p>{step}</p>
+                  </li>
+                ))}
+              </ol>
+              <h2>Fiyatı etkileyen unsurlar</h2>
+              <p>
+                Kesin fiyat; fotoğraf, ölçü ve uygulama kapsamı incelendikten
+                sonra belirlenir. Başlıca etkenler şunlardır:
+              </p>
+              <ul>
+                {guide.priceFactors.map((factor) => (
+                  <li key={factor}>{factor}</li>
+                ))}
+              </ul>
+              <h2>Üretim ve uygulama süresi</h2>
+              <p>{guide.duration}</p>
+              <h2>Hizmet bölgeleri</h2>
+              <p>
+                Elazığ Merkez ve ilçelerinin yanı sıra Diyarbakır, Bingöl,
+                Malatya ve çevre illerdeki talepler; işin büyüklüğü, ölçü,
+                nakliye ve montaj kapsamına göre değerlendirilir.
+              </p>
+            </>
+          )}
+          <FAQs items={serviceFaqs} />
         </div>
         <aside className="detail-aside">
           <span className="eyebrow">PROJENİZİ GÖRÜŞELİM</span>

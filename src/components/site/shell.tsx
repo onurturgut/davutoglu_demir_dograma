@@ -16,6 +16,8 @@ import { safeUrl } from "@/lib/cms/model";
 import { useEffect } from "react";
 import { FaWhatsapp } from "react-icons/fa";
 import { publicMediaUrl } from "@/lib/media-url";
+import { businessConfig as verifiedBusiness } from "@/data/business";
+import { trackConversion } from "@/lib/analytics";
 const navigation = [
   { to: "/", label: "Ana Sayfa" },
   { to: "/hizmetler", label: "Hizmetler" },
@@ -65,6 +67,12 @@ export function ContactButtons({
           href={whatsappUrl(service)}
           target="_blank"
           rel="noopener noreferrer"
+          onClick={() =>
+            trackConversion("whatsapp_click", {
+              placement: "contact_buttons",
+              service: service || "general",
+            })
+          }
         >
           <MessageCircle />
           WhatsApp'tan Teklif Al
@@ -72,7 +80,15 @@ export function ContactButtons({
         </a>
       </Button>
       <Button asChild size="lg" variant="outline">
-        <a href={businessConfig.phoneHref}>
+        <a
+          href={businessConfig.phoneHref}
+          onClick={() =>
+            trackConversion("phone_click", {
+              placement: "contact_buttons",
+              service: service || "general",
+            })
+          }
+        >
           <Phone />
           Hemen Ara
         </a>
@@ -104,7 +120,14 @@ export function SiteHeader() {
             ))}
         </nav>
         <Button asChild className="nav-quote">
-          <a href={whatsappUrl()} target="_blank" rel="noopener noreferrer">
+          <a
+            href={whatsappUrl()}
+            target="_blank"
+            rel="noopener noreferrer"
+            onClick={() =>
+              trackConversion("whatsapp_click", { placement: "header" })
+            }
+          >
             Teklif Al
             <ArrowUpRight />
           </a>
@@ -191,7 +214,14 @@ export function SiteFooter() {
           </div>
           <div>
             <span className="footer-label">İLETİŞİM</span>
-            <a href={businessConfig.phoneHref}>{businessConfig.phone}</a>
+            <a
+              href={businessConfig.phoneHref}
+              onClick={() =>
+                trackConversion("phone_click", { placement: "footer" })
+              }
+            >
+              {businessConfig.phone}
+            </a>
             {settings.socials
               .filter((l) => l.active && l.footer && safeUrl(l.url))
               .map((l) => (
@@ -205,10 +235,19 @@ export function SiteFooter() {
                   <ArrowUpRight size={14} />
                 </a>
               ))}
-            <span className="location">
+            <a
+              className="location"
+              href={verifiedBusiness.maps}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() =>
+                trackConversion("map_click", { placement: "footer" })
+              }
+            >
               <MapPin size={14} />
-              Elazığ Merkez
-            </span>
+              Akçakiraz · Elazığ Merkez
+              <ArrowUpRight size={14} />
+            </a>
           </div>
         </div>
         <div className="container footer-bottom">
@@ -233,6 +272,9 @@ export function SiteFooter() {
         href={whatsappUrl()}
         target="_blank"
         rel="noopener noreferrer"
+        onClick={() =>
+          trackConversion("whatsapp_click", { placement: "floating_button" })
+        }
       >
         <FaWhatsapp size={26} aria-hidden="true" />
       </a>
@@ -252,6 +294,14 @@ export function SiteFooter() {
                 href={safeUrl(l.url)}
                 target="_blank"
                 rel="noopener noreferrer"
+                onClick={() => {
+                  if (l.platform === "Telefon")
+                    trackConversion("phone_click", { placement: "mobile_bar" });
+                  if (l.platform === "WhatsApp")
+                    trackConversion("whatsapp_click", {
+                      placement: "mobile_bar",
+                    });
+                }}
               >
                 {l.platform === "Telefon" ? (
                   <Phone size={19} />

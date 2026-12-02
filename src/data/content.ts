@@ -1,6 +1,7 @@
 import stairsImage from "@/assets/metal-stairs.jpg";
 const gate = "/projects/davutoglu/surgulu-bahce-kapisi.webp";
-const stairs = stairsImage.src;
+const stairs =
+  (stairsImage as { src?: string }).src ?? (stairsImage as unknown as string);
 const storage = "/projects/davutoglu/metal-odunluk.webp";
 const workshop = "/projects/davutoglu/atolye-dis-cephe.webp";
 const customFabricationWorkshop =
@@ -18,6 +19,15 @@ export type Service = {
   faqs: FAQ[];
   gallery?: { url: string; alt: string }[];
   video?: string;
+};
+export type ServiceGuide = {
+  directAnswer: string;
+  scope: string[];
+  materials: { title: string; text: string }[];
+  process: string[];
+  priceFactors: string[];
+  duration: string;
+  extraFaqs: FAQ[];
 };
 export const services: Service[] = [
   {
@@ -218,6 +228,356 @@ export const services: Service[] = [
     ],
   },
 ];
+export const serviceGuides: Record<string, ServiceGuide> = {
+  "bahce-kapisi": {
+    directAnswer:
+      "Davutoğlu Demir Doğrama; Elazığ ve ilçelerinde özel ölçü demir bahçe kapısı tasarımı, atölye imalatı ve montajı yapar. Sürgülü, kanatlı ve yaya geçişli kapılar; giriş ölçüsü, kullanım sıklığı, zemin ve mimari beklentiye göre değerlendirilir. Diyarbakır, Bingöl, Malatya ve çevre illerdeki talepler işin kapsamına göre planlanır.",
+    scope: [
+      "Sürgülü ve kanatlı bahçe kapıları",
+      "Yaya geçiş ve bina giriş kapıları",
+      "Garaj ve işletme girişleri",
+      "Dekoratif panel ve özel ölçü uygulamaları",
+      "Mevcut girişe uygun taşıyıcı ve bağlantı detayları",
+    ],
+    materials: [
+      {
+        title: "Çelik kutu profil",
+        text: "Kapı karkası ve taşıyıcı elemanlar, açıklık ve kullanım koşullarına uygun kesitlerle değerlendirilir.",
+      },
+      {
+        title: "Sac ve metal panel",
+        text: "Mahremiyet, görünüm, ağırlık ve rüzgâr etkisi birlikte düşünülerek dolgu seçeneği belirlenir.",
+      },
+      {
+        title: "Yüzey koruması",
+        text: "Dış ortamda boya veya uygun kaplama sistemi; nem, yağış ve bakım koşullarına göre seçilir.",
+      },
+    ],
+    process: [
+      "Giriş fotoğrafı, yaklaşık ölçü ve kullanım biçimi alınır.",
+      "Açılış yönü, zemin, geçiş genişliği ve bağlantı noktaları değerlendirilir.",
+      "Model, malzeme, yüzey işlemi ve montaj kapsamı netleştirilir.",
+      "Kesin ölçü sonrasında atölye üretimi gerçekleştirilir.",
+      "Nakliye, montaj, ayar ve son kontrol tamamlanır.",
+    ],
+    priceFactors: [
+      "Kapının genişliği, yüksekliği ve toplam ağırlığı",
+      "Sürgülü veya kanatlı açılış sistemi",
+      "Profil, sac, panel ve dekoratif detay seçimi",
+      "Direk, ray, tekerlek ve bağlantı ihtiyacı",
+      "Yüzey koruması, nakliye ve montaj koşulları",
+    ],
+    duration:
+      "Üretim ve montaj süresi; ölçü, model, yüzey işlemi, malzeme temini ve uygulama yerine göre değişir. Kesin termin, ölçü ve teknik kapsam netleştikten sonra bildirilir.",
+    extraFaqs: [
+      {
+        question: "Sürgülü kapı mı kanatlı kapı mı tercih edilmeli?",
+        answer:
+          "Giriş genişliği, kapının açılacağı alan, zemin eğimi ve kullanım sıklığına göre karar verilmelidir. Dar manevra alanlarında sürgülü çözüm avantaj sağlayabilir.",
+      },
+      {
+        question: "Mevcut kapı ölçüsüne göre üretim yapılabilir mi?",
+        answer:
+          "Mevcut açıklık, direkler ve zemin bağlantıları uygunluk açısından incelendikten sonra özel ölçü üretim değerlendirilebilir.",
+      },
+      {
+        question: "Elazığ dışına bahçe kapısı uygulaması yapılıyor mu?",
+        answer:
+          "Diyarbakır, Bingöl, Malatya ve çevre illerdeki işler; ölçü, nakliye ve montaj kapsamına göre ayrıca planlanır.",
+      },
+    ],
+  },
+  "metal-merdiven": {
+    directAnswer:
+      "Davutoğlu Demir Doğrama, Elazığ ve çevre illerde iç mekân, dış mekân ve asma kat erişimi için özel ölçü metal merdiven çözümleri üretir. Merdiven planı; kat yüksekliği, kullanılabilir alan, basamak düzeni, taşıyıcı sistem ve korkuluk ihtiyacına göre hazırlanır. Yangın kaçış uygulamaları ayrıca ilgili mevzuat ve yetkili proje değerlendirmesi gerektirir.",
+    scope: [
+      "Düz ve dönüşlü metal merdivenler",
+      "İç ve dış mekân kat bağlantıları",
+      "Asma kat ve çalışma alanı erişimleri",
+      "Merdiven taşıyıcıları, basamaklar ve sahanlıklar",
+      "Merdivenle uyumlu korkuluk ve küpeşteler",
+    ],
+    materials: [
+      {
+        title: "Çelik profil taşıyıcı",
+        text: "Taşıyıcı kesitler açıklık, bağlantı biçimi ve kullanım yüküne göre teknik olarak değerlendirilir.",
+      },
+      {
+        title: "Metal veya karma basamak",
+        text: "İç ve dış ortam, kaymazlık, bakım ve mimari beklentiye göre basamak çözümü belirlenir.",
+      },
+      {
+        title: "Korkuluk ve yüzey işlemi",
+        text: "Güvenlik elemanları ile boya veya kaplama seçimi kullanım ortamıyla birlikte ele alınır.",
+      },
+    ],
+    process: [
+      "Kat yüksekliği, yatay alan ve mevcut bağlantı noktaları belirlenir.",
+      "Merdiven planı, basamak düzeni, sahanlık ve korkuluk ihtiyacı değerlendirilir.",
+      "Taşıyıcı sistem ve malzeme kapsamı netleştirilir.",
+      "Kesin ölçü ve gerekiyorsa teknik proje sonrasında üretim yapılır.",
+      "Yerinde montaj, bağlantı ve kullanım kontrolü tamamlanır.",
+    ],
+    priceFactors: [
+      "Kat yüksekliği, merdiven boyu ve plan tipi",
+      "Taşıyıcı profil ve basamak malzemesi",
+      "Sahanlık, korkuluk ve küpeşte kapsamı",
+      "Teknik çizim veya mühendislik değerlendirmesi ihtiyacı",
+      "Nakliye, erişim ve montaj koşulları",
+    ],
+    duration:
+      "Metal merdivenin üretim süresi; ölçü, plan tipi, taşıyıcı sistem, basamak ve korkuluk detaylarına göre değişir. Kesin süre, uygulama ve proje kapsamı onaylandıktan sonra verilir.",
+    extraFaqs: [
+      {
+        question: "Metal merdivende korkuluk ayrıca mı planlanır?",
+        answer:
+          "Korkuluk, merdivenin kullanım şekli ve güvenlik ihtiyaçlarıyla birlikte planlanmalıdır. Bağlantıları taşıyıcı sistemle uyumlu olmalıdır.",
+      },
+      {
+        question: "Dış mekân metal merdiveni paslanır mı?",
+        answer:
+          "Dış ortam metali korozyon riski taşır. Uygun yüzey hazırlığı, boya veya kaplama ve düzenli bakım kullanım ömrünü etkiler.",
+      },
+      {
+        question: "Merdiven için yalnızca fotoğrafla fiyat alınabilir mi?",
+        answer:
+          "Fotoğraf ve yaklaşık ölçü ilk değerlendirmeyi kolaylaştırır; kesin teklif için kat yüksekliği, alan, bağlantılar ve kapsam netleştirilmelidir.",
+      },
+    ],
+  },
+  "korkuluk-sistemleri": {
+    directAnswer:
+      "Davutoğlu Demir Doğrama; Elazığ ve çevre illerde balkon, teras, merdiven ve bahçe alanları için özel ölçü metal korkuluk üretimi ve montajı yapar. Korkuluk yüksekliği, dolgu aralıkları, bağlantı zemini, kullanıcı güvenliği ve mimari görünüm birlikte değerlendirilir; gerekli durumlarda ilgili mevzuat ve uzman görüşü esas alınır.",
+    scope: [
+      "Balkon ve teras korkulukları",
+      "İç ve dış mekân merdiven korkulukları",
+      "Bahçe çevresi ve giriş korkulukları",
+      "Sade profil ve dekoratif metal modeller",
+      "Özel ölçü küpeşte ve bağlantı çözümleri",
+    ],
+    materials: [
+      {
+        title: "Çelik profil",
+        text: "Dikme, çerçeve ve dolgu elemanları uygulama yeri ile bağlantı düzenine göre seçilir.",
+      },
+      {
+        title: "Dekoratif metal eleman",
+        text: "Ferforje veya özel desenli detaylar, güvenlik gereksinimlerini engellemeyecek biçimde değerlendirilir.",
+      },
+      {
+        title: "Boya ve kaplama",
+        text: "İç veya dış ortam koşullarına uygun yüzey koruması ve bakım planı belirlenir.",
+      },
+    ],
+    process: [
+      "Uygulama alanı, kenar uzunlukları ve bağlantı zemini incelenir.",
+      "Kullanıcı profili, güvenlik ihtiyacı ve model beklentisi belirlenir.",
+      "Dikme aralıkları, dolgu düzeni, yükseklik ve yüzey işlemi netleştirilir.",
+      "Kesin ölçüyle atölye üretimi tamamlanır.",
+      "Yerinde montaj ve bağlantı kontrolü yapılır.",
+    ],
+    priceFactors: [
+      "Toplam metre, yükseklik ve dikme sayısı",
+      "Profil kesitleri ve dolgu modeli",
+      "Dekoratif detayların işçilik yoğunluğu",
+      "Bağlantı zemini ve montaj erişimi",
+      "Yüzey işlemi, nakliye ve uygulama bölgesi",
+    ],
+    duration:
+      "Korkuluk üretim ve montaj süresi; toplam metraj, model, bağlantı biçimi ve yüzey işlemine göre belirlenir. Kesin termin, ölçü ve model onayından sonra paylaşılır.",
+    extraFaqs: [
+      {
+        question: "Korkuluk yüksekliği nasıl belirlenir?",
+        answer:
+          "Uygulama yeri, düşme riski, kullanıcılar ve geçerli mevzuat birlikte değerlendirilmelidir. Tek bir ölçü her alan için uygun kabul edilmemelidir.",
+      },
+      {
+        question: "Çocukların kullandığı alanlarda nelere dikkat edilmeli?",
+        answer:
+          "Tırmanmayı kolaylaştıran yatay elemanlar, geniş dolgu aralıkları ve keskin detaylar güvenlik açısından ayrıca değerlendirilmelidir.",
+      },
+      {
+        question: "Mevcut korkuluk yenilenebilir mi?",
+        answer:
+          "Mevcut bağlantılar ve taşıyıcı zemin incelendikten sonra onarım, güçlendirme veya yenileme seçenekleri değerlendirilebilir.",
+      },
+    ],
+  },
+  "metal-cati": {
+    directAnswer:
+      "Davutoğlu Demir Doğrama; Elazığ, Diyarbakır, Bingöl, Malatya ve çevre illerde bahçe çardağı, pergola ve metal çatı taşıyıcıları için ölçüye özel imalat çözümleri sunar. Açıklık, zemin, rüzgâr, kar ve yağış koşulları ile üst örtü seçimi birlikte değerlendirilir; yapısal hesap ve izin gereken işlerde yetkili uzman süreci gereklidir.",
+    scope: [
+      "Bahçe çardağı ve metal pergola taşıyıcıları",
+      "Teras ve giriş üstü metal örtüler",
+      "Metal ve çelik çatı taşıyıcı sistemleri",
+      "Üst örtüye uygun aşık ve bağlantı elemanları",
+      "Teknik çizime göre atölye imalatı ve montaj",
+    ],
+    materials: [
+      {
+        title: "Çelik kutu profil",
+        text: "Kolon, kiriş, makas ve aşık kesitleri açıklık ve yapısal gereksinimlere göre değerlendirilir.",
+      },
+      {
+        title: "Üst örtü seçenekleri",
+        text: "Sandviç panel veya projeye uygun diğer örtüler; eğim, su tahliyesi, ısı ve görünüm beklentisine göre seçilir.",
+      },
+      {
+        title: "Bağlantı ve yüzey koruması",
+        text: "Ankraj, kaynaklı veya cıvatalı birleşimler ile korozyon koruması uygulama koşullarına göre belirlenir.",
+      },
+    ],
+    process: [
+      "Alan ölçüsü, açıklık, zemin ve mevcut yapı koşulları belirlenir.",
+      "Kullanım amacı, üst örtü ve su tahliyesi ihtiyacı değerlendirilir.",
+      "Gerekli teknik çizim, hesap ve izin sorumlulukları netleştirilir.",
+      "Onaylanan kapsama göre atölye üretimi yapılır.",
+      "Taşıma, montaj, bağlantı ve son kontroller tamamlanır.",
+    ],
+    priceFactors: [
+      "Toplam alan, açıklık ve taşıyıcı sistem geometrisi",
+      "Profil kesitleri ve çelik miktarı",
+      "Üst örtü, yalıtım ve su tahliye detayları",
+      "Teknik proje, hesap ve izin ihtiyacı",
+      "Zemin, montaj erişimi, nakliye ve şehir dışı uygulama",
+    ],
+    duration:
+      "Metal çatı ve çardak süresi; alan, taşıyıcı sistem, üst örtü, teknik proje ve saha koşullarına göre değişir. Üretim ve montaj takvimi kesin ölçü ve kapsam onayından sonra belirlenir.",
+    extraFaqs: [
+      {
+        question: "Metal çatı için teknik proje gerekir mi?",
+        answer:
+          "Yapının niteliği, açıklık, yükler ve yerel izin koşullarına göre proje ve mühendislik hesabı gerekebilir. Bu gereklilik uygulama öncesinde netleştirilmelidir.",
+      },
+      {
+        question: "Üst örtü malzemesi nasıl seçilir?",
+        answer:
+          "Eğim, yağış, ısı beklentisi, kullanım amacı, açıklık ve bütçe birlikte değerlendirilir. Taşıyıcı sistem de seçilen örtüyle uyumlu olmalıdır.",
+      },
+      {
+        question: "Şehir dışına metal çatı montajı yapılıyor mu?",
+        answer:
+          "Diyarbakır, Bingöl, Malatya ve çevre illerdeki işler; proje büyüklüğü, taşıma ve montaj koşullarına göre değerlendirilir.",
+      },
+    ],
+  },
+  "endustriyel-metal-urunler": {
+    directAnswer:
+      "Davutoğlu Demir Doğrama; atölye, depo ve işletmeler için özel ölçü metal raf, çalışma tezgâhı, servis arabası, dolap karkası ve koruma kafesi üretir. Ürün ölçüsü; kullanım alanı, taşınacak yük, ergonomi, hareket ihtiyacı ve yerleşim düzenine göre belirlenir. Elazığ ve çevre illerdeki kurumsal talepler proje kapsamına göre değerlendirilir.",
+    scope: [
+      "Özel ölçü metal raf ve depolama sistemleri",
+      "Çalışma tezgâhı ve metal masa karkasları",
+      "Tekerlekli servis ve taşıma arabaları",
+      "Metal dolap kasası ve koruma kafesleri",
+      "İşletmeye özel kaynaklı metal ekipmanlar",
+    ],
+    materials: [
+      {
+        title: "Çelik kutu profil",
+        text: "Ürün karkası, açıklıklar ve kullanım yükü dikkate alınarak uygun kesitle değerlendirilir.",
+      },
+      {
+        title: "Sac, tabla ve raf yüzeyi",
+        text: "Temizlik, aşınma, yük ve çalışma biçimine uygun yüzey çözümü seçilir.",
+      },
+      {
+        title: "Tekerlek ve hareket elemanları",
+        text: "Zemin, yük, manevra ve fren ihtiyacına göre tekerlek sistemi ayrıca belirlenir.",
+      },
+    ],
+    process: [
+      "Ürünün kullanım amacı, yerleşim alanı ve yük ihtiyacı alınır.",
+      "Yaklaşık ölçü, bölme düzeni, ergonomi ve hareket gereksinimi belirlenir.",
+      "Malzeme, bağlantı, yüzey ve aksesuar kapsamı netleştirilir.",
+      "Kesin ölçü veya onaylı çizimle atölye üretimi yapılır.",
+      "Ürün kontrol edilerek teslim veya montaj planlanır.",
+    ],
+    priceFactors: [
+      "Ürün ölçüsü, raf veya bölme sayısı",
+      "Taşınacak yük ve gerekli profil kesitleri",
+      "Sac, tabla, tekerlek ve aksesuar seçenekleri",
+      "Kaynak, taşlama ve yüzey işlemi işçiliği",
+      "Adet, nakliye ve montaj gereksinimi",
+    ],
+    duration:
+      "Özel endüstriyel ürünlerde süre; ölçü, adet, yük gereksinimi, malzeme ve aksesuar tedarikine göre değişir. Üretim takvimi onaylanan çizim ve kapsam üzerinden bildirilir.",
+    extraFaqs: [
+      {
+        question: "Tek adet özel ürün üretilebilir mi?",
+        answer:
+          "Tek adet veya seri talepler teknik uygunluk, ölçü, malzeme ve atölye planına göre değerlendirilebilir.",
+      },
+      {
+        question: "Servis arabasında tekerlek seçimi nasıl yapılır?",
+        answer:
+          "Taşınacak yük, zemin türü, hareket sıklığı, manevra ve fren ihtiyacı birlikte değerlendirilmelidir.",
+      },
+      {
+        question: "Raf kapasitesi ürün üzerinde belirtilebilir mi?",
+        answer:
+          "Kapasite ancak malzeme, açıklık, bağlantı ve yük koşulları teknik olarak doğrulandığında güvenilir biçimde belirtilebilir.",
+      },
+    ],
+  },
+  "ozel-metal-imalat": {
+    directAnswer:
+      "Davutoğlu Demir Doğrama, standart ürünlerin karşılamadığı ihtiyaçlar için Elazığ'daki atölyesinde özel ölçü metal imalat ve kaynak işleri gerçekleştirir. Bir eskiz, fotoğraf, teknik çizim veya kullanım senaryosuyla başlayan talepler; ölçü, malzeme, bağlantı, yüzey işlemi ve montaj koşullarına göre üretilebilirlik açısından değerlendirilir.",
+    scope: [
+      "Özel ölçü metal odunluk ve kabinler",
+      "Dekoratif veya işlevsel metal ürünler",
+      "Makine ve ekipman için metal karkaslar",
+      "Kaynaklı prototip ve tekil üretimler",
+      "Uygun bulunan onarım ve güçlendirme talepleri",
+    ],
+    materials: [
+      {
+        title: "Çelik profil ve sac",
+        text: "Ürünün boyutu, taşıyacağı yük ve kullanım ortamına göre profil ve sac çözümü belirlenir.",
+      },
+      {
+        title: "Panel ve tamamlayıcı malzeme",
+        text: "Kabin, koruma veya kapatma ihtiyacına göre metal ya da projeye uygun panel seçenekleri değerlendirilir.",
+      },
+      {
+        title: "Bağlantı ve yüzey işlemi",
+        text: "Kaynaklı veya sökülebilir bağlantılar ile boya ve kaplama, kullanım senaryosuna göre seçilir.",
+      },
+    ],
+    process: [
+      "Fikir, eskiz, referans görsel veya mevcut ürün fotoğrafı alınır.",
+      "Kullanım amacı, ölçü, yük, ortam ve bağlantı gereksinimleri değerlendirilir.",
+      "Üretilebilirlik, malzeme ve gerekiyorsa teknik çizim kapsamı netleştirilir.",
+      "Onaylanan ölçü ve detaylarla atölye imalatı yapılır.",
+      "Kontrol, yüzey işlemi, teslim veya montaj tamamlanır.",
+    ],
+    priceFactors: [
+      "Ürünün ölçüsü, geometrisi ve adet bilgisi",
+      "Profil, sac, panel ve aksesuar seçimi",
+      "Kaynak ve detay işçiliğinin yoğunluğu",
+      "Teknik çizim, prototip veya özel bağlantı ihtiyacı",
+      "Yüzey işlemi, nakliye ve montaj kapsamı",
+    ],
+    duration:
+      "Özel imalatta süre; tasarımın netliği, ölçü, malzeme tedariki, işçilik ve adet bilgisine göre değişir. Kesin üretim takvimi teknik kapsam onaylandıktan sonra verilir.",
+    extraFaqs: [
+      {
+        question: "Referans fotoğrafa göre üretim yapılabilir mi?",
+        answer:
+          "Referans fotoğraf beklentiyi anlatmaya yardımcı olur; nihai ürün mevcut alan, ölçü, malzeme ve teknik uygunluğa göre yeniden değerlendirilir.",
+      },
+      {
+        question: "Kaynakla her metal ürün onarılabilir mi?",
+        answer:
+          "Hayır. Malzeme türü, hasarın yeri, korozyon, taşıyıcılık ve güvenlik riski incelenmeden onarım kararı verilmemelidir.",
+      },
+      {
+        question: "Şehir dışından özel imalat siparişi verilebilir mi?",
+        answer:
+          "Diyarbakır, Bingöl, Malatya ve çevre illerdeki talepler; ölçü doğrulama, taşıma ve montaj ihtiyacına göre değerlendirilir.",
+      },
+    ],
+  },
+};
 export type Project = {
   slug: string;
   title: string;

@@ -1,7 +1,9 @@
 import { ProjectsPage } from "@/components/site/pages";
-export const metadata = {
-  title: "Projeler ve Tasarım Seçkisi",
+import { createMetadata } from "@/lib/seo";
+export const metadata = createMetadata({
+  title: "Demir Doğrama ve Metal İmalat Projeleri",
   description:
-    "Kapı, merdiven ve özel metal ürünlerden temsilî konsept seçkisi.",
-};
+    "Davutoğlu Demir Doğrama'nın Elazığ'daki gerçek uygulama, atölye üretimi ve teknik metal projelerini inceleyin.",
+  path: "/projeler",
+});
 export default ProjectsPage;

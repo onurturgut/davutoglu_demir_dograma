@@ -261,9 +261,9 @@ export function createSeed(): CMSState {
       whatsappMessage: new URL(whatsappUrl()).searchParams.get("text") || "",
       email: "",
       city: businessConfig.city,
-      address: "",
-      hours: "",
-      maps: "",
+      address: businessConfig.address,
+      hours: businessConfig.hours,
+      maps: businessConfig.maps,
     },
     hero: {
       label: "ELAZIĞ · DEMİR DOĞRAMA & METAL İMALAT",

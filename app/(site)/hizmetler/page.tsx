@@ -1,7 +1,9 @@
 import { ServicesPage } from "@/components/site/pages";
-export const metadata = {
-  title: "Hizmetler",
+import { createMetadata } from "@/lib/seo";
+export const metadata = createMetadata({
+  title: "Elazığ Demir Doğrama ve Metal İmalat Hizmetleri",
   description:
-    "Elazığ’da demir kapı, merdiven, korkuluk, çardak ve özel metal imalat hizmetleri.",
-};
+    "Elazığ'da demir kapı, metal merdiven, korkuluk, çardak, metal çatı ve özel ölçü metal imalat hizmetlerini inceleyin.",
+  path: "/hizmetler",
+});
 export default ServicesPage;
