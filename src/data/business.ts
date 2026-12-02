@@ -1,6 +1,22 @@
-export const SITE_URL =
-  process.env["NEXT_PUBLIC_SITE_URL"]?.replace(/\/$/, "") ||
-  "https://www.davutogludemir.com";
+const PRODUCTION_SITE_URL = "https://www.davutogludemir.com";
+
+function resolveSiteUrl(value: string | undefined) {
+  const siteUrl = value?.trim().replace(/\/$/, "");
+
+  if (!siteUrl) return PRODUCTION_SITE_URL;
+
+  try {
+    const hostname = new URL(siteUrl).hostname.toLowerCase();
+    const isPlaceholder =
+      hostname === "example.com" || hostname.endsWith(".example.com");
+
+    return isPlaceholder ? PRODUCTION_SITE_URL : siteUrl;
+  } catch {
+    return PRODUCTION_SITE_URL;
+  }
+}
+
+export const SITE_URL = resolveSiteUrl(process.env["NEXT_PUBLIC_SITE_URL"]);
 export const businessConfig = {
   businessName: "Davutoğlu Demir Doğrama",
   description:
