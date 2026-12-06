@@ -32,8 +32,20 @@ export const metadata: Metadata = {
     images: [DEFAULT_OG_IMAGE],
   },
   icons: {
-    icon: publicMediaUrl("/brand/davutoglu-icon.png"),
-    apple: publicMediaUrl("/brand/davutoglu-icon.png"),
+    icon: [
+      { url: "/favicon.ico", sizes: "256x256", type: "image/x-icon" },
+      {
+        url: publicMediaUrl("/brand/davutoglu-icon.png"),
+        sizes: "512x512",
+        type: "image/png",
+      },
+    ],
+    shortcut: "/favicon.ico",
+    apple: {
+      url: publicMediaUrl("/brand/davutoglu-icon.png"),
+      sizes: "512x512",
+      type: "image/png",
+    },
   },
 };
 
