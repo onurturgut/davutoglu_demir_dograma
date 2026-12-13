@@ -33,16 +33,16 @@ export const metadata: Metadata = {
   },
   icons: {
     icon: [
-      { url: "/favicon.ico", sizes: "256x256", type: "image/x-icon" },
+      { url: "/favicon.ico?v=2", sizes: "256x256", type: "image/x-icon" },
       {
-        url: publicMediaUrl("/brand/davutoglu-icon.png"),
+        url: `${publicMediaUrl("/brand/davutoglu-icon.png")}?v=2`,
         sizes: "512x512",
         type: "image/png",
       },
     ],
-    shortcut: "/favicon.ico",
+    shortcut: "/favicon.ico?v=2",
     apple: {
-      url: publicMediaUrl("/brand/davutoglu-icon.png"),
+      url: `${publicMediaUrl("/brand/davutoglu-icon.png")}?v=2`,
       sizes: "512x512",
       type: "image/png",
     },

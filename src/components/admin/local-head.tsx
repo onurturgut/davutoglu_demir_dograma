@@ -57,10 +57,14 @@ export function LocalHead() {
       true,
     );
     if (favicon) {
+      const versionedFavicon =
+        favicon === "/favicon.ico" || favicon === "/brand/davutoglu-icon.png"
+          ? `${favicon}?v=2`
+          : favicon;
       const link = document.querySelector<HTMLLinkElement>('link[rel="icon"]');
       if (link) {
         const previous = link.href;
-        link.href = favicon;
+        link.href = versionedFavicon;
         undo.push(() => {
           link.href = previous;
         });
